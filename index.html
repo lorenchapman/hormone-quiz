@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Can't You Lose Weight Anymore? | The 2-Minute Hormone Quiz</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #F2EDE3;
+      --surface: #FAF7EE;
+      --ink: #1B1F1A;
+      --ink-soft: #5A5C53;
+      --accent: #2D4A36;
+      --accent-soft: #E0E7DD;
+      --highlight: #B08D4F;
+      --border: #DDD5C5;
+      --border-strong: #C5BBA4;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Mulish', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 50%, rgba(45, 74, 54, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 85% 80%, rgba(45, 74, 54, 0.03) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .quiz-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Brand header */
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 28px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-brand {
+      font-family: 'Mulish', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .quiz-brand-dot {
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin: 0 12px;
+      vertical-align: middle;
+    }
+
+    /* Progress */
+    .progress-wrapper {
+      margin-bottom: 48px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .progress-wrapper.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .progress-step {
+      font-family: 'Mulish', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .progress-percent {
+      font-family: 'Fraunces', serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--highlight);
+      font-style: italic;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 2px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+    }
+
+    /* Screens */
+    .screen {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Intro */
+    .intro-eyebrow {
+      font-family: 'Mulish', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .intro-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(38px, 7vw, 58px);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 20px;
+      font-variation-settings: "opsz" 144;
+    }
+
+    .intro-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--highlight);
+    }
+
+    .intro-subtitle {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(18px, 3vw, 22px);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--ink-soft);
+      margin-bottom: 32px;
+      line-height: 1.45;
+      max-width: 540px;
+    }
+
+    .intro-description {
+      font-size: 16px;
+      color: var(--ink);
+      line-height: 1.75;
+      margin-bottom: 36px;
+      max-width: 540px;
+    }
+
+    .intro-meta {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      font-family: 'Mulish', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-dot {
+      width: 4px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    /* Primary button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--ink);
+      color: var(--bg);
+      border: none;
+      padding: 20px 36px;
+      font-family: 'Mulish', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      align-self: flex-start;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: translateX(-100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-primary span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary:hover::before {
+      transform: translateX(0);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* Question */
+    .question-text {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(26px, 5vw, 36px);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 36px;
+      font-variation-settings: "opsz" 144;
+    }
+
+    .answers {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .answer-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 22px 24px;
+      text-align: left;
+      font-family: 'Mulish', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      line-height: 1.5;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+      position: relative;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: slideIn 0.4s ease forwards;
+    }
+
+    .answer-btn:nth-child(1) { animation-delay: 0.08s; }
+    .answer-btn:nth-child(2) { animation-delay: 0.16s; }
+    .answer-btn:nth-child(3) { animation-delay: 0.24s; }
+    .answer-btn:nth-child(4) { animation-delay: 0.32s; }
+
+    @keyframes slideIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .answer-btn::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .answer-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateX(4px);
+    }
+
+    .answer-btn:hover::before {
+      width: 3px;
+    }
+
+    .answer-btn.selected {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      transform: translateX(4px);
+    }
+
+    .answer-btn.selected::before {
+      width: 3px;
+      background: var(--accent);
+    }
+
+    /* Result */
+    .result-eyebrow {
+      font-family: 'Mulish', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .result-eyebrow::after {
+      content: '';
+      height: 1px;
+      flex: 1;
+      background: var(--border-strong);
+    }
+
+    .result-headline {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 24px;
+      font-variation-settings: "opsz" 144;
+    }
+
+    .result-headline em {
+      font-style: italic;
+      color: var(--highlight);
+      font-weight: 300;
+    }
+
+    .result-subtitle {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(18px, 3.5vw, 22px);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--ink-soft);
+      margin-bottom: 36px;
+      line-height: 1.45;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .result-body {
+      font-size: 17px;
+      color: var(--ink);
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .action-block {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 28px 28px 28px 32px;
+      margin-bottom: 56px;
+      position: relative;
+    }
+
+    .action-label {
+      font-family: 'Mulish', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .action-text {
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.6;
+      font-variation-settings: "opsz" 36;
+    }
+
+    .result-cta-section {
+      text-align: center;
+      padding-top: 8px;
+    }
+
+    .result-cta-headline {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(22px, 4vw, 28px);
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    .result-cta-text {
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin-bottom: 28px;
+      line-height: 1.65;
+      max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 20px 40px;
+      font-family: 'Mulish', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: translateX(-100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-cta span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-cta:hover::before {
+      transform: translateX(0);
+    }
+
+    .btn-cta:active {
+      transform: scale(0.98);
+    }
+
+    .restart-link {
+      display: block;
+      text-align: center;
+      margin-top: 32px;
+      font-family: 'Mulish', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: all 0.2s ease;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      cursor: pointer;
+    }
+
+    .restart-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Mobile */
+    @media (max-width: 540px) {
+      .quiz-shell {
+        padding: 24px 20px 48px;
+      }
+
+      .quiz-header {
+        padding-bottom: 24px;
+        margin-bottom: 28px;
+      }
+
+      .progress-wrapper {
+        margin-bottom: 36px;
+      }
+
+      .intro-title {
+        font-size: 36px;
+      }
+
+      .intro-description {
+        font-size: 15px;
+      }
+
+      .question-text {
+        font-size: 26px;
+        margin-bottom: 28px;
+      }
+
+      .answer-btn {
+        padding: 20px 20px;
+        font-size: 15px;
+      }
+
+      .result-headline {
+        font-size: 30px;
+      }
+
+      .result-body {
+        font-size: 16px;
+        line-height: 1.75;
+      }
+
+      .action-block {
+        padding: 24px 24px 24px 28px;
+        margin-bottom: 44px;
+      }
+
+      .action-text {
+        font-size: 16.5px;
+      }
+
+      .btn-primary,
+      .btn-cta {
+        width: 100%;
+        padding: 20px 24px;
+      }
+
+      .intro-meta {
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+
+    <div class="quiz-header">
+      <div class="quiz-brand">
+        Loren Chapman
+        <span class="quiz-brand-dot"></span>
+        FNMS
+      </div>
+    </div>
+
+    <div class="progress-wrapper" id="progressWrapper">
+      <div class="progress-label-row">
+        <span class="progress-step" id="progressStep">Question 1 of 5</span>
+        <span class="progress-percent" id="progressPercent">20%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <div class="screen active" id="screen-intro">
+      <div class="intro-eyebrow">The 2-Minute Hormone Quiz</div>
+      <h1 class="intro-title">Why Can't You<br><em>Lose Weight</em> Anymore?</h1>
+      <p class="intro-subtitle">For high-performing moms over 35 who've tried it all and are still stuck.</p>
+      <p class="intro-description">
+        If you're eating clean, training hard, and your body still won't respond — your weak link isn't your discipline. It's a physiological pattern most labs miss. In two minutes, you'll know which one is yours.
+      </p>
+      <div class="intro-meta">
+        <div class="meta-item"><span class="meta-dot"></span>5 Questions</div>
+        <div class="meta-item"><span class="meta-dot"></span>Personalized Result</div>
+        <div class="meta-item"><span class="meta-dot"></span>~2 Minutes</div>
+      </div>
+      <button class="btn-primary" onclick="startQuiz()"><span>Start the Quiz →</span></button>
+    </div>
+
+    <!-- Question -->
+    <div class="screen" id="screen-question">
+      <h2 class="question-text" id="questionText"></h2>
+      <div class="answers" id="answers"></div>
+    </div>
+
+    <!-- Result -->
+    <div class="screen" id="screen-result">
+      <div class="result-eyebrow">Your Result</div>
+      <h1 class="result-headline" id="resultHeadline"></h1>
+      <p class="result-subtitle" id="resultSubtitle"></p>
+      <div class="result-body" id="resultBody"></div>
+      <div class="action-block">
+        <div class="action-label">Do This For The Next 7 Days</div>
+        <p class="action-text" id="resultAction"></p>
+      </div>
+      <div class="result-cta-section">
+        <h3 class="result-cta-headline">Ready to stop guessing and actually fix it?</h3>
+        <p class="result-cta-text">Book a free clarity call. We'll look at where you actually are, what's driving it, and whether my approach is the right fit for you.</p>
+        <a class="btn-cta" id="resultCta" href="#REPLACE_WITH_YOUR_BOOKING_LINK" target="_blank" rel="noopener"><span>Book Your Free Clarity Call →</span></a>
+        <span class="restart-link" onclick="restartQuiz()">Retake the Quiz</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const questions = [
+      {
+        text: "How does your energy actually feel during the day?",
+        answers: [
+          { text: "Wired but tired — never fully on, never fully off.", scores: { stress: 2 } },
+          { text: "Hard crash mid-afternoon, especially after lunch.", scores: { insulin: 2 } },
+          { text: "Lower across the board than it used to be — like something dimmed.", scores: { sex: 2 } },
+          { text: "Mornings are brutal. I can't get going without coffee.", scores: { stress: 2 } }
+        ]
+      },
+      {
+        text: "What's happening with your sleep lately?",
+        answers: [
+          { text: "I wake up between 2 and 4am and can't fall back asleep.", scores: { stress: 2 } },
+          { text: "I'm exhausted no matter how many hours I get.", scores: { stress: 1, sex: 1 } },
+          { text: "I'm waking up sweating or my temperature feels off.", scores: { sex: 2 } },
+          { text: "My sleep is fine — but my body still won't change.", scores: { insulin: 2 } }
+        ]
+      },
+      {
+        text: "When you try to lose weight, what actually happens?",
+        answers: [
+          { text: "Nothing. The scale won't move no matter what I cut.", scores: { stress: 2 } },
+          { text: "I lose a few pounds, then it stalls hard.", scores: { insulin: 2 } },
+          { text: "The weight is going to places it never did before — belly, back, face.", scores: { sex: 2 } },
+          { text: "I'm gaining weight without changing what I eat.", scores: { sex: 1, insulin: 1 } }
+        ]
+      },
+      {
+        text: "What's happening with your cycle (or perimenopause symptoms)?",
+        answers: [
+          { text: "My cycle is shorter, heavier, or starting to skip.", scores: { sex: 2 } },
+          { text: "My PMS is noticeably worse — mood, breast tenderness, bloating.", scores: { sex: 2 } },
+          { text: "My cycle is regular, but everything else feels off.", scores: { stress: 1, insulin: 1 } },
+          { text: "I'm in (or past) menopause and my body has completely changed.", scores: { sex: 2 } }
+        ]
+      },
+      {
+        text: "Which one sounds the most like you right now?",
+        answers: [
+          { text: "I eat clean and small portions and still can't lose.", scores: { insulin: 2 } },
+          { text: "I crash hard if I don't eat, and I'm craving carbs constantly.", scores: { insulin: 2 } },
+          { text: "I'm stress-eating and pouring more wine than I used to.", scores: { stress: 2 } },
+          { text: "I'm not even that hungry, but my body keeps shifting anyway.", scores: { sex: 2 } }
+        ]
+      }
+    ];
+
+    const results = {
+      stress: {
+        headline: 'Your weak link is your <em>stress physiology</em>.',
+        subtitle: "You're not lazy. You're not lacking willpower. Your body is running in survival mode.",
+        body: "Your nervous system has been in 'go' mode for so long that your body has rewired itself for survival. When stress stays high, cortisol stays elevated — which suppresses your thyroid, dysregulates your blood sugar, and tells your body to hold onto fat. To your physiology, this isn't a safe time to release it. You don't have a willpower problem. You have a signal problem, and your body is doing exactly what it was designed to do when resources feel scarce. The fix isn't more discipline. It's getting your body out of survival mode first — then everything else starts moving.",
+        action: "Eat within 30 minutes of waking — protein, fat, and a little carb. Skipping breakfast and running on coffee is the fastest way to keep your body in survival mode. Real food, first thing, for 7 days. Non-negotiable."
+      },
+      insulin: {
+        headline: 'Your weak link is your <em>blood sugar &amp; insulin</em>.',
+        subtitle: "You eat clean. You exercise. Your body still won't let go of the weight. This is why.",
+        body: "When insulin is dysregulated, your body is locked in storage mode — it can't access stored fat for fuel even though there's plenty available. So you stay tired between meals, you crave carbs in the late afternoon, and the weight either won't move or comes back as fast as it leaves. The wild part: this happens even on a 'clean' diet, because clean food isn't the same as blood-sugar-stable food. The fix isn't more restriction. It's the right macros in the right order, eaten on a schedule your body can finally trust.",
+        action: "Eat 30+ grams of protein within an hour of waking, and pair every carb you eat with protein, fat, or fiber. Never eat a carb alone. For 7 days. This single shift starts pulling your insulin down within days."
+      },
+      sex: {
+        headline: 'Your weak link is your <em>sex hormones</em>.',
+        subtitle: "Your body started changing somewhere around 35-40, and nothing feels like it works the way it used to.",
+        body: "Progesterone is the first hormone to drop in perimenopause — sometimes years before your cycle changes — and it kicks off a cascade. Estrogen starts to swing erratically, testosterone declines, and your body composition shifts: less muscle, more belly fat, softer everywhere, despite eating and training the same way you always have. This isn't aging or willpower. This is a real hormonal shift, often happening on top of years of under-eating, overtraining, and stress that already depleted your foundation. The fix isn't HRT alone. It's rebuilding the foundation so your sex hormones have something stable to come back to.",
+        action: "Add 20-30g of protein to breakfast and lift heavy at least twice this week — even just 30 minutes each time. Muscle is hormone tissue. The faster you protect what you have, the faster everything else starts to move."
+      }
+    };
+
+    let currentQuestion = 0;
+    let scores = { stress: 0, insulin: 0, sex: 0 };
+
+    function startQuiz() {
+      currentQuestion = 0;
+      scores = { stress: 0, insulin: 0, sex: 0 };
+      document.getElementById('progressWrapper').classList.add('visible');
+      switchToScreen('screen-question');
+      renderQuestion();
+    }
+
+    function switchToScreen(id) {
+      const screens = document.querySelectorAll('.screen');
+      screens.forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(id);
+      void target.offsetWidth;
+      target.classList.add('active');
+    }
+
+    function renderQuestion() {
+      const q = questions[currentQuestion];
+      const progress = ((currentQuestion + 1) / questions.length) * 100;
+
+      document.getElementById('progressFill').style.width = progress + '%';
+      document.getElementById('progressStep').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+      document.getElementById('progressPercent').textContent = Math.round(progress) + '%';
+      document.getElementById('questionText').textContent = q.text;
+
+      const answersEl = document.getElementById('answers');
+      answersEl.innerHTML = '';
+
+      q.answers.forEach((answer) => {
+        const btn = document.createElement('button');
+        btn.className = 'answer-btn';
+        btn.textContent = answer.text;
+        btn.onclick = () => selectAnswer(btn, answer.scores);
+        answersEl.appendChild(btn);
+      });
+
+      void answersEl.offsetWidth;
+    }
+
+    function selectAnswer(button, answerScores) {
+      // disable all buttons during transition
+      document.querySelectorAll('.answer-btn').forEach(b => {
+        b.style.pointerEvents = 'none';
+      });
+      button.classList.add('selected');
+
+      for (const key in answerScores) {
+        scores[key] += answerScores[key];
+      }
+
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        setTimeout(() => {
+          switchToScreen('screen-question');
+          renderQuestion();
+        }, 400);
+      } else {
+        setTimeout(() => showResult(), 400);
+      }
+    }
+
+    function showResult() {
+      // Tiebreaker priority: most upstream in cascade wins (stress > insulin > sex)
+      let winner = 'stress';
+      let maxScore = scores.stress;
+
+      if (scores.insulin > maxScore) {
+        winner = 'insulin';
+        maxScore = scores.insulin;
+      }
+      if (scores.sex > maxScore) {
+        winner = 'sex';
+        maxScore = scores.sex;
+      }
+
+      const result = results[winner];
+
+      document.getElementById('resultHeadline').innerHTML = result.headline;
+      document.getElementById('resultSubtitle').textContent = result.subtitle;
+      document.getElementById('resultBody').textContent = result.body;
+      document.getElementById('resultAction').textContent = result.action;
+
+      document.getElementById('progressWrapper').classList.remove('visible');
+
+      switchToScreen('screen-result');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartQuiz() {
+      switchToScreen('screen-intro');
+      document.getElementById('progressWrapper').classList.remove('visible');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
